@@ -1,8 +1,11 @@
 {
   "name": "profoundjs-swagger-stats",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "description": "API Telemetry and APM. Trace API calls and Monitor API performance, health and usage statistics in Node.js Microservices, based on express routes and Swagger (Open API) specification",
   "main": "lib/index.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "npm run copy:ux",
     "copy:ux": "ncp node_modules/profoundjs-swagger-stats-ux/dist ux",
@@ -12,14 +15,17 @@
     "testappstop": "mocha --delay --exit test/stoptestapp.js",
     "delay1s": "mocha --delay --exit test/delay.js",
     "test": "npm run testExpress && npm run testHapi && npm run testFastify && npm run coverage-report",
-    "testExpress": "npm run cov000 && npm run cov010 && npm run cov100 && npm run cov200 && npm run cov300 && npm run cov400 && npm run cov500",
+    "testExpress": "npm run cov000 && npm run cov010 && npm run cov020 && npm run cov100 && npm run cov200 && npm run cov300 && npm run cov400 && npm run cov500 && npm run cov600 && npm run cov610",
     "cov000": "nyc --reporter=lcov --reporter=html --reporter=json --reporter=text --report-dir=coverage/000 mocha --delay --exit test/000_baseline.js",
     "cov010": "nyc --reporter=lcov --reporter=html --reporter=json --reporter=text --report-dir=coverage/010 mocha --delay --exit test/010_swsapistats.js",
+    "cov020": "nyc --reporter=lcov --reporter=html --reporter=json --reporter=text --report-dir=coverage/020 mocha --exit test/020_swsutil_auth.js",
     "cov100": "nyc --reporter=lcov --reporter=html --reporter=json --reporter=text --report-dir=coverage/100 mocha --delay --exit test/100_method.js",
     "cov200": "nyc --reporter=lcov --reporter=html --reporter=json --reporter=text --report-dir=coverage/200 mocha --delay --exit test/200_apicore.js",
     "cov300": "nyc --reporter=lcov --reporter=html --reporter=json --reporter=text --report-dir=coverage/300 mocha --delay --exit test/300_timeline.js",
     "cov400": "nyc --reporter=lcov --reporter=html --reporter=json --reporter=text --report-dir=coverage/400 mocha --delay --exit test/400_auth.js",
     "cov500": "nyc --reporter=lcov --reporter=html --reporter=json --reporter=text --report-dir=coverage/500 mocha --delay --exit test/500_elastic.js",
+    "cov600": "nyc --reporter=lcov --reporter=html --reporter=json --reporter=text --report-dir=coverage/600 mocha --exit test/600_promclient_optional.js",
+    "cov610": "nyc --reporter=lcov --reporter=html --reporter=json --reporter=text --report-dir=coverage/610 mocha --exit test/610_promclient_present.js",
     "testHapi": "concurrently -k --success first \"npm run hapitestapp\" \"npm run covHapi\"",
     "covHapi": "npm run delay1s && npm run cov000h && npm run cov100h && npm run cov200h && npm run cov300h && npm run cov400h && npm run cov500h && npm run testappstop",
     "cov000h": "nyc --reporter=lcov --reporter=html --reporter=json --reporter=text --report-dir=coverage/000h mocha --delay --exit test/000_baseline.js",
@@ -94,11 +100,15 @@
     "moment": "^2.29.4",
     "path-to-regexp": "^6.2.1",
     "qs": "^6.11.2",
-    "send": "^1.2.0",
-    "uuid": "^9.0.0"
+    "send": "^1.2.0"
   },
   "peerDependencies": {
-    "prom-client": ">= 10 <= 14"
+    "prom-client": ">= 10 <= 15"
+  },
+  "peerDependenciesMeta": {
+    "prom-client": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@hapi/hapi": "^21.3.2",

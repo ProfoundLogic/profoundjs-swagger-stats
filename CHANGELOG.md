@@ -1,6 +1,25 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## v3.0.0 (Profound.js)
+
+Breaking changes:
+
+* `prom-client` is now an optional peer dependency and is no longer installed automatically by npm.
+  Without it, `<uriPath>/metrics` (and the Hapi metrics route) responds with HTTP 501
+  "Prometheus metrics not available - install prom-client to enable", `getPromStats()` resolves to `''`
+  and `getPromClient()` returns `null`. All other statistics are collected as before.
+  Install `prom-client` (>= 10 <= 15) in the application to enable Prometheus metrics.
+* Requires Node.js 20 or higher (`engines`).
+
+Other changes:
+
+* Removed the `uuid` dependency. Session IDs are now generated with `crypto.randomUUID()` (random v4 UUIDs instead of time-based v1 UUIDs).
+* Replaced the deprecated `url.parse()` (DEP0169) for request query parsing.
+* Verified with Express 5 and prom-client 15. The example test apps convert the `x-sws-res` status code to an integer, as Express 5 requires.
+* Added tests for running without `prom-client`, with `prom-client`, for query parsing and for session IDs.
+
+
 ## v0.99.7
 
 * [bug] Remove DEBUG env override [#245](https://github.com/slanatech/swagger-stats/issues/271)

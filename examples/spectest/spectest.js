@@ -161,7 +161,7 @@ function mockApiImplementation(req,res,next){
 
     if(typeof hdrSwsRes !== 'undefined'){
         var swsRes = JSON.parse(hdrSwsRes);
-        if( 'code' in swsRes ) code = swsRes.code;
+        if( 'code' in swsRes ) code = parseInt(swsRes.code);
         if( 'message' in swsRes ) message = swsRes.message;
         if( 'delay' in swsRes ) delay = swsRes.delay;
         if( 'payloadsize' in swsRes ) payloadsize = swsRes.payloadsize;
